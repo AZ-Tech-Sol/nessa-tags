@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pay LochNessa — tap-to-follow NFC tags, printed by hand</title>
-<meta name="description" content="Pay LochNessa for your tags: PayPal, Venmo or Cash App. SocialTags $10 each, BrandTags $20 each.">
+<meta name="description" content="Pay LochNessa for your tags: PayPal, Venmo, Cash App or Zelle. SocialTags $10 each, BrandTags $20 each.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -25,7 +25,9 @@
   .ways .btn{text-align:center;font-size:1.1rem}
   .ways .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   .ways .soon{font-weight:500;font-size:.85rem;opacity:.8}
-  .pay .fine{text-align:center;margin-top:22px}
+  .zelle{max-width:24rem;margin:18px auto 0;text-align:center;padding:20px 14px}
+  .zelle .what{display:block;font-weight:700;margin-bottom:4px}
+  .zelle .zid{font-size:1.2rem;font-weight:700;color:var(--ink);margin:8px 0 12px;word-break:break-all}
   @media (max-width:420px){.prices{grid-template-columns:1fr}}
 </style>
 </head>
@@ -62,7 +64,12 @@
       <a class="btn btn-glow" data-pay="venmo" href="#" rel="noopener">Venmo</a>
       <a class="btn btn-glow" data-pay="cashapp" href="#" rel="noopener">Cash App</a>
     </div>
-    <p class="fine">Paying with Zelle? Ask Nessa and she'll give you her details in person.</p>
+    <div class="zelle card" id="zelle">
+      <span class="what">Zelle</span>
+      <p>Open your bank's app, choose Zelle, and send to:</p>
+      <p class="zid" id="zelle-id">coming soon</p>
+      <button class="btn btn-small" id="zelle-copy" type="button" hidden>Copy</button>
+    </div>
   </div>
 </main>
 
@@ -76,8 +83,9 @@
 
 <script>
 /* Her handles. Fill these in when she sends them (no @, no $). No amount ever goes in the link:
-   the buyer types what was agreed. An empty handle shows its button greyed out. */
-var HANDLES = { paypal: '', venmo: '', cashapp: '' };
+   the buyer types what was agreed. An empty handle shows its button greyed out.
+   zelle: the phone or email she chose to show (ruled 2026-12-25, cards paper Q2 b). */
+var HANDLES = { paypal: '', venmo: '', cashapp: '', zelle: '' };
 (function () {
   var url = {
     paypal:  function (h) { return 'https://paypal.me/' + encodeURIComponent(h); },
@@ -89,6 +97,15 @@ var HANDLES = { paypal: '', venmo: '', cashapp: '' };
     if (h) { a.href = url[k](h); a.addEventListener('click', function () { try { window.umami && umami.track('pay-' + k); } catch (x) {} }); }
     else { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.insertAdjacentHTML('beforeend', ' <span class="soon">· coming soon</span>'); }
   });
+  var z = HANDLES.zelle, zid = document.getElementById('zelle-id'), zb = document.getElementById('zelle-copy');
+  if (z) {
+    zid.textContent = z; zb.hidden = false;
+    zb.addEventListener('click', function () {
+      var done = function () { zb.textContent = 'Copied!'; setTimeout(function () { zb.textContent = 'Copy'; }, 1800); };
+      try { navigator.clipboard.writeText(z).then(done, done); } catch (x) { done(); }
+      try { window.umami && umami.track('pay-zelle-copy'); } catch (x) {}
+    });
+  }
 })();
 </script>
 <script>
