@@ -1,4 +1,6 @@
-# Nessa's Tags — website
+# LochNessa — website
+
+**Renamed 2026-12-25:** Nessa's Tags became LochNessa (her ask, 2026-12-23; she picked Donny's Caveat wordmark). The site moves to https://lochnessa.aztechsol.com/ and nessa.aztechsol.com forwards there for good, keeping the tag URL's utm. Until that move, the address below is still live.
 
 Tap-to-follow NFC tags, 3D-printed by hand. Treated as live from 2026-10-04.
 
